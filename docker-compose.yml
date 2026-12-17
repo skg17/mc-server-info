@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   mc-server-info:
     image: sah17/mc-server-info:latest
@@ -13,3 +12,11 @@ services:
       - DISCORD_TOKEN=your_token
       - CHANNEL_ID=your_channel_id
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:1701/servers', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+x-casaos:
+  icon: https://raw.githubusercontent.com/skg17/mc-server-info/d572957564378e8cb0dd1e7429c81fd4a11a98a7/icon.png

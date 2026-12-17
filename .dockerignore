@@ -1,0 +1,7 @@
+.git
+.gitignore
+.DS_Store
+docker-compose.yml
+icon.png
+__pycache__/
+*.pyc
